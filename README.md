@@ -11,7 +11,9 @@ client.
 - All connections that share the same `{room}` value are grouped together
   by an in-memory `RoomManager` and messages are broadcast to everyone in
   that room.
-- `static/index.html` is a browser client served at `/`.
+- `static/index.html` is a browser client served at `/`, styled by
+  `static/styles.css` and driven by `static/app.js`. It opens in a light
+  theme by default; dark and auto (follow the OS) are in the settings panel.
 - `python_client.py` is a terminal client using the `websockets` library.
 
 Because both clients talk to the same endpoint and the same room concept,

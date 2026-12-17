@@ -1,12 +1,12 @@
 {
-  "name": "WebSocket Chat",
-  "short_name": "Chat",
-  "description": "A futuristic realtime WebSocket chat demo",
+  "name": "websocket-demo-chat",
+  "short_name": "demo-chat",
+  "description": "A realtime room-based WebSocket chat demo",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#05060f",
-  "theme_color": "#05060f",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/static/favicon.svg",
