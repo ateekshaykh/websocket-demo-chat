@@ -196,6 +196,8 @@ input[type="text"]:focus { border-color: var(--ac); box-shadow: 0 0 0 3px var(--
 .room-chip:hover { border-color: var(--ac); color: var(--ac); }
 #join-form button.primary { height: 40px; border-radius: var(--radius); font-weight: 500; }
 
+.join-pointer { display: none; align-items: center; gap: 8px; margin-top: 24px; font-size: 13px; font-weight: 500; color: var(--ac); }
+
 @media (max-width: 860px) {
   .landing { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 12px; }
   .landing-copy { text-align: left; }
@@ -203,7 +205,8 @@ input[type="text"]:focus { border-color: var(--ac); box-shadow: 0 0 0 3px var(--
   .landing-nav .brand { font-size: 19px; gap: 10px; }
   .landing-nav .logo { width: 38px; height: 38px; }
   .landing-sub { font-size: 15px; margin-top: 12px; }
-  .feature-list { display: none; }
+  .feature-list { margin-top: 24px; gap: 14px; }
+  .join-pointer { display: flex; }
   .join-card { justify-self: stretch; max-width: none; padding: 22px; }
 }
 
