@@ -1,7 +1,7 @@
 {
-  "name": "websocket-demo-chat",
-  "short_name": "demo-chat",
-  "description": "A realtime room-based WebSocket chat demo",
+  "name": "WebSocket Chat",
+  "short_name": "WS Chat",
+  "description": "A realtime room-based WebSocket chat",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

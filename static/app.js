@@ -538,7 +538,12 @@
         wrap.querySelector(".who").textContent = who;
       }
       wrap.querySelector(".bubble").innerHTML = renderMessageBody(text);
-      wrap.querySelector(".meta").textContent = formatTime(new Date(atMs));
+      // Grouped rows show a compact time (no am/pm) in the narrow gutter; the
+      // full time is in the tooltip.
+      const metaEl = wrap.querySelector(".meta");
+      const fullTime = formatTime(new Date(atMs));
+      metaEl.textContent = grouped ? fullTime.replace(/\s*[ap]\.?m\.?/i, "") : fullTime;
+      if (grouped) metaEl.title = fullTime;
       lastRenderedMsgMeta = { kind, key: groupKey, atMs };
       wrap.dataset.colorKey = nameKey;
 
@@ -932,6 +937,8 @@
       meAvatarEl.textContent = username.slice(0, 2).toUpperCase();
       meAvatarEl.style.background = colorForUser(username);
       renderRoomList();
+      // Ready to type straight away on desktop; on touch devices focusing would pop the keyboard open.
+      if (!window.matchMedia("(pointer: coarse)").matches) messageInput.focus();
     };
 
     ws.onmessage = (event) => {

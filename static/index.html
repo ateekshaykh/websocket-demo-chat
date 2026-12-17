@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#ffffff" />
-<title>websocket-demo-chat</title>
+<title>WebSocket Chat</title>
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
 <link rel="manifest" href="/static/manifest.webmanifest" />
 <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="websocket-demo-chat" />
+<meta name="apple-mobile-web-app-title" content="WS Chat" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
@@ -45,6 +45,8 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66 4.93 19.07M19.07 4.93l-1.41 1.41"/></g></symbol>
     <symbol id="i-volume" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></g></symbol>
     <symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></g></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></g></symbol>
     <symbol id="i-arrow-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></g></symbol>
   </defs>
 </svg>
@@ -59,44 +61,71 @@
   </div>
 
   <main>
-    <section id="join-screen" aria-label="Join a room">
-      <div class="join-card">
+    <section id="join-screen" aria-label="Welcome">
+      <header class="landing-nav">
         <div class="brand">
           <svg class="logo" aria-hidden="true"><use href="#logo-mark"/></svg>
-          <span class="brand-name">websocket-demo-chat</span>
+          <span class="brand-name">WebSocket Chat</span>
         </div>
-        <div>
-          <h1>Join a room</h1>
-          <p class="lede">Pick a name and room. Anyone using this page or the Python client with the same room name lands in the same chat.</p>
+      </header>
+
+      <div class="landing">
+        <div class="landing-copy">
+          <p class="eyebrow">Real-time group chat</p>
+          <h1>Talk in a room, <span>instantly.</span></h1>
+          <p class="landing-sub">Pick a name and a room. Anyone who joins the same room, from this page or the Python client, lands in the same conversation. No account needed.</p>
+          <ul class="feature-list">
+            <li>
+              <span class="feature-ico" aria-hidden="true"><svg class="ico"><use href="#i-bolt"/></svg></span>
+              <div><strong>Live over WebSockets</strong><span>Messages, typing and who is online update as they happen.</span></div>
+            </li>
+            <li>
+              <span class="feature-ico" aria-hidden="true"><svg class="ico"><use href="#i-users"/></svg></span>
+              <div><strong>Rooms for anyone</strong><span>Share an invite link. Joining takes just a name.</span></div>
+            </li>
+            <li>
+              <span class="feature-ico" aria-hidden="true"><svg class="ico"><use href="#i-terminal"/></svg></span>
+              <div><strong>Works from the terminal</strong><span>The bundled Python client joins the same rooms.</span></div>
+            </li>
+          </ul>
         </div>
-        <form id="join-form">
-          <div class="field">
-            <label for="username">Your name</label>
-            <input type="text" id="username" placeholder="alice" required autocomplete="off" />
-            <p id="name-taken-warning" class="field-warning" hidden>
-              <svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-warn"/></svg>
-              <span id="name-taken-text"></span>
-            </p>
+
+        <div class="join-card">
+          <div>
+            <h2>Join a room</h2>
+            <p class="lede">Choose how you appear and where to talk.</p>
           </div>
-          <div class="field">
-            <div class="field-label-row">
-              <label for="room">Room name</label>
-              <button type="button" id="random-room-btn" class="text-btn">Random room</button>
+          <form id="join-form">
+            <div class="field">
+              <label for="username">Your name</label>
+              <input type="text" id="username" placeholder="alice" required autocomplete="off" />
+              <p id="name-taken-warning" class="field-warning" hidden>
+                <svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-warn"/></svg>
+                <span id="name-taken-text"></span>
+              </p>
             </div>
-            <input type="text" id="room" placeholder="general" value="general" required autocomplete="off" />
-            <p id="room-preview" class="field-hint" hidden></p>
-          </div>
-          <div id="recent-rooms" class="recent-rooms" hidden></div>
-          <button type="submit" class="primary">Join room</button>
-        </form>
+            <div class="field">
+              <div class="field-label-row">
+                <label for="room">Room name</label>
+                <button type="button" id="random-room-btn" class="text-btn">Random room</button>
+              </div>
+              <input type="text" id="room" placeholder="general" value="general" required autocomplete="off" />
+              <p id="room-preview" class="field-hint" hidden></p>
+            </div>
+            <div id="recent-rooms" class="recent-rooms" hidden></div>
+            <button type="submit" class="primary">Join room</button>
+          </form>
+        </div>
       </div>
+
+      <footer class="landing-foot">Built with FastAPI and WebSockets.</footer>
     </section>
 
     <section id="chat-screen" aria-label="Chat">
       <aside class="sidebar" id="sidebar" aria-label="Rooms">
         <div class="brand">
           <svg class="logo" aria-hidden="true"><use href="#logo-mark"/></svg>
-          <span class="brand-name">websocket-demo-chat</span>
+          <span class="brand-name">WebSocket Chat</span>
         </div>
         <button id="open-palette" class="jump-to" type="button" aria-label="Jump to a room (Ctrl K)">
           <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
