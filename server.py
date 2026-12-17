@@ -224,7 +224,8 @@ async def websocket_endpoint(websocket: WebSocket, room: str, username: str) -> 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
-@app.get("/", response_class=HTMLResponse)
+# HEAD is allowed too: some link-preview crawlers and uptime checkers probe with it.
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def index() -> HTMLResponse:
     with open("static/index.html", "r", encoding="utf-8") as f:
         return HTMLResponse(f.read())
